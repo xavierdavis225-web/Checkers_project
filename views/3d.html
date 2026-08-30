@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkers // Nexus 3D</title>
+  <script type="importmap">
+{
+	"imports": {
+		"three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+		"three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+	}
+}
+  </script>
+  <script src="/scripts/theme.js" defer></script>
+  <script type="module" src="/scripts/3dGame.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link id="theme-stylesheet" href="/stylesheets/3d.css" rel="stylesheet">
+</head>
+
+<body>
+  <main class="layout">
+    <header class="panel">
+      <p
+      class="system-label"
+      id="system-label"
+      >DIGITAL STRATEGY SYSTEM</p>
+      <nav class="game-toolbar" aria-label="Game mode switcher">
+        <a class="game-toolbar__link" href="/checkers/2d">2D MODE</a>
+        <a class="game-toolbar__link game-toolbar__link--active" href="/checkers/3d" aria-current="page">3D MODE</a>
+        <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        >
+          MODE // NEXUS
+        </button>
+      </nav>
+      <h1 id="game-title">CHECKERS <span class="nexus-title">// NEXUS</span></h1>
+      <p
+      class="sub"
+      id="game-subtitle"
+      >HOLOGRAPHIC TACTICAL BOARD // THREE.JS</p>
+      <p>Made by Yuriy Ivanov for <a href="https://www.suny.edu/">SUNY</a> 2025.</p>
+      <p>Open source MIT license.</p>
+      <p
+      class="system-version"
+      id="system-version"
+      >SYSTEM STATUS // ONLINE</p>
+      <p id="checkers3d-status" aria-live="polite">Turn: Player 1</p>
+      <section class="stats-card" aria-label="Game Statistics">
+        <p class="section-label">MATCH STATUS</p>
+        <h2>Game Statistics</h2>
+        <div class="wrapper">
+          <div id="player1">
+            <span class="player-number">PLAYER // 01</span>
+            <h3>CRIMSON</h3>
+            <p>Captured: <span id="p1-captured">0</span></p>
+            <p>Moves: <span id="p1-moves">0</span></p>
+          </div>
+          <div id="player2">
+            <span class="player-number">PLAYER // 02</span>
+            <h3>CYAN // CPU</h3>
+            <p>Captured: <span id="p2-captured">0</span></p>
+            <p>Moves: <span id="p2-moves">0</span></p>
+          </div>
+        </div>
+        <p class="section-label turn-label">ACTIVE TURN</p>
+        <div class="turn" aria-label="Current turn indicator"></div>
+        <p class="stats-line">
+          MATCH RESULT //
+          <span id="checkers3d-winner" aria-live="assertive">None</span>
+        </p>
+        <label for="difficulty-select" class="stats-line">
+          CPU ENGINE
+          <select id="difficulty-select">
+            <option value="easy" selected>Easy // Random</option>
+            <option value="hard">Hard // AI</option>
+          </select>
+        </label>
+        <button id="checkers3d-reset" type="button">RESET // New Match</button>
+        <p class="hint">
+          Easy uses basic CPU moves. Hard uses Gemini when available with a heuristic fallback.
+        </p>
+      </section>
+    </header>
+    <section class="stage-wrap">
+      <div class="board-header">
+        <span>ACTIVE SIMULATION</span>
+        <strong>TACTICAL GRID // 3D</strong>
+      </div>
+      <div id="checkers3d-canvas" class="stage" aria-label="3D checkers board"></div>
+      <div class="board-footer">
+        <span>GRID // 08 × 08</span>
+        <span>RENDER MODE // THREE.JS</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Checkers // Nexus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link id="theme-stylesheet" href="/stylesheets/style.css" rel="stylesheet">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" href="favicon.png" type="image/x-icon">
+  <script src="/scripts/theme.js" defer></script>
+  <script type="module" src="/scripts/2dGame.js"></script>
+</head>
+<body>
+  <div class="column">
+    <div class="info">
+      <p 
+      class="system-label"
+      id="system-label"
+      >DIGITAL STRATEGY SYSTEM</p>
+      <nav class="game-toolbar" aria-label="Game mode switcher">
+        <a class="game-toolbar__link game-toolbar__link--active" href="/checkers/2d" aria-current="page">2D MODE</a>
+        <a class="game-toolbar__link" href="/checkers/3d">3D MODE</a>
+        <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        >
+          MODE // NEXUS
+        </button>
+        <span 
+        class="game-toolbar__spinner" 
+        id="cpu-loading-indicator" 
+        aria-live="polite" 
+        aria-hidden="true">
+          <span 
+          class="game-toolbar__spinner-dot" 
+          aria-hidden="true"
+          ></span>
+          <span 
+          class="game-toolbar__spinner-label">CPU // CALCULATING
+        </span>
+        </span>
+      </nav>
+      <h1 id="game-title">CHECKERS <span class="nexus-title">// NEXUS</span></h1>
+      <hr>
+      <p
+      class="system-subtitle"
+      id="game-subtitle"
+      >TACTICAL BOARD SIMULATION // GRID 08 × 08</p>
+      <p>Made by Yuriy Ivanov for <a href="https://www.suny.edu/">SUNY</a> 2025.</p>
+      <p>Open source MIT license.</p>
+      <p
+      class="system-version"
+      id="system-version"
+      >SYSTEM STATUS // ONLINE</p>
+    </div>
+    <div class="stats stats-card">
+      <p class="section-label">MATCH STATUS</p>
+      <h2>Game Statistics</h2>
+      <div class="wrapper">
+      <div id="player1">
+        <span class="player-number">PLAYER // 01</span>
+        <h3>CRIMSON</h3>
+        <p class="player-type">HUMAN</p>
+      </div>
+      <div id="player2">
+        <span class="player-number">PLAYER // 02</span>
+        <h3>CYAN</h3>
+        <p class="player-type">CPU / HUMAN</p>
+      </div>
+      </div>
+      <div class="clearfix"></div>
+      <p class="section-label turn-label">ACTIVE TURN</p>
+      <div class="turn"
+      aria-label="Current player turn"
+      ></div>
+      <div class="system-message">
+        <span class="system-message__label">SYSTEM // </span>
+        <p id="game-message" 
+        aria-live="polite"></p>
+      </div>
+      <div class="winner-display">
+        <span class="system-message__label">MATCH RESULT // </span>
+        <span 
+        id="winner"
+        aria-live="assertive"
+        ></span>
+      </div>
+      <div class="game-controls">
+        <p class="section-label">MATCH CONFIG</p>
+        <label for="cpu-toggle">
+          <input
+            type="checkbox"
+            id="cpu-toggle"
+          >
+          2 Player Mode // Disable CPU
+        </label>
+        <label for="animation-toggle">
+          <input
+            type="checkbox"
+            id="animation-toggle"
+            checked
+          >
+          CPU Move Animation
+        </label>
+        <label for="cpu-difficulty-select">
+          CPU Engine
+          <select
+            id="cpu-difficulty-select"
+          >
+            <option
+              value="easy"
+              selected
+            >
+              Easy // Random
+            </option>
+            <option
+              value="hard"
+            >
+              Hard // AI
+            </option>
+          </select>
+        </label>
+      </div>
+      <p class="section-label">MATCH DATA</p>
+      <div
+        class="save-actions"
+        role="group"
+        aria-label="Saved game actions"
+      >
+        <button
+          id="savegame"
+          type="button"
+        >
+          SAVE // Match
+        </button>
+        <button
+          id="resumegame"
+          type="button"
+        >
+          LOAD // Saved Match
+        </button>
+      </div>
+      <span
+        id="save-status"
+        aria-live="polite"
+      ></span>
+      <button
+        id="cleargame"
+        type="button"
+      >
+        RESET // New Match
+      </button>
+    </div>
+  </div>
+  <div class="column">
+    <div class="board-header">
+      <span>ACTIVE SIMULATION</span>
+      <strong>TACTICAL GRID // 2D</strong>
+    </div>
+    <div id="board">
+      <div class="tiles"></div>
+      <div class="pieces">
+        <div class="player1pieces">
+        </div>
+        <div class="player2pieces">
+        </div>
+      </div>
+    </div>
+    <div class="board-footer">
+      <span>GRID // 08 × 08</span>
+      <span>CAPTURE PROTOCOL // ACTIVE</span>
+    </div>
+  </div>
+</body>
+</html>
